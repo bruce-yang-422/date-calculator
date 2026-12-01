@@ -1,0 +1,177 @@
+@media (max-width: 760px) {
+  header {
+    height: 48px;
+  }
+
+  main {
+    padding: 8px 10px 18px;
+  }
+
+  .hero {
+    display: none;
+  }
+
+  .hero > p {
+    display: none;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .tabs {
+    margin-bottom: 8px;
+    padding: 3px;
+  }
+
+  .tabs button {
+    padding-inline: 8px;
+  }
+
+  .input-card,
+  .result-card {
+    padding: 10px 12px;
+  }
+
+  .input-card > .eyebrow,
+  .input-card > .intro {
+    display: none;
+  }
+
+  .input-card h2 {
+    font-size: 18px;
+  }
+
+  .field {
+    margin-top: 8px;
+  }
+
+  .field > label,
+  legend {
+    margin-bottom: 4px;
+  }
+
+  .field-row input,
+  .field-row .compact,
+  .amount-grid input,
+  .amount-grid select {
+    height: 44px;
+  }
+
+  .field-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .field-row input {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+
+  .field-row .compact {
+    width: auto;
+    padding-inline: 12px;
+  }
+
+  .input-card[aria-labelledby="diff-heading"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #diff-heading,
+  .input-card[aria-labelledby="diff-heading"] > .field {
+    grid-column: 1 / -1;
+  }
+
+  .input-card[aria-labelledby="diff-heading"] > details {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    padding-right: 88px;
+  }
+
+  .swap {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: start;
+    z-index: 1;
+    margin: 4px 0 0;
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+
+  .amount-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick button,
+  .segmented button,
+  summary {
+    min-height: 44px;
+  }
+
+  details {
+    margin-top: 4px;
+    padding-top: 0;
+  }
+
+  summary {
+    padding-block: 10px 0;
+    font-size: 13px;
+  }
+
+  .result-card {
+    min-height: 0;
+  }
+
+  .big-result strong {
+    font-size: 42px;
+  }
+
+  .result-card .eyebrow,
+  .result-card h2 {
+    margin-bottom: 2px;
+  }
+
+  .sub-result,
+  .weekday {
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+
+  .direction {
+    margin: 0;
+    padding: 5px 0;
+    font-size: 13px;
+  }
+
+  .explanation {
+    margin: 8px 0;
+    gap: 4px;
+  }
+
+  .explanation div {
+    display: flex;
+    gap: 8px;
+  }
+
+  fieldset {
+    margin-top: 8px;
+  }
+
+  .quick {
+    margin-top: 5px;
+    gap: 4px;
+  }
+
+  .quick button {
+    padding-inline: 8px;
+  }
+
+  @media (max-width: 360px) {
+    .input-card[aria-labelledby="diff-heading"] summary span {
+      display: none;
+    }
+  }
+}

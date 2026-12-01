@@ -1,0 +1,11 @@
+.brand-mark {
+  display: block;
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+}
