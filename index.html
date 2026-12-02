@@ -1,16 +1,88 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#047857" />
-    <meta name="description" content="快速、清楚且精確的日期差與日期推算工具" />
-    <title>日期計算器</title>
+    <meta name="description" content="免費線上日期計算器：計算兩個日期相差幾天，或從指定日期加減天、週、月、年。支援首尾日計數與月底規則，資料只在裝置上處理。" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://date-calculator.stack-base.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="日期計算器" />
+    <meta property="og:title" content="日期計算器｜日期差、天數與日期加減" />
+    <meta property="og:description" content="計算兩個日期相差幾天，或從指定日期往前、往後推算天、週、月、年。免費、免登入，日期不會上傳。" />
+    <meta property="og:url" content="https://date-calculator.stack-base.com/" />
+    <meta property="og:image" content="https://date-calculator.stack-base.com/assets/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="日期計算器，支援日期差與日期加減" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://date-calculator.stack-base.com/assets/og.png" />
+    <meta name="twitter:image:alt" content="日期計算器，支援日期差與日期加減" />
+    <title>日期計算器｜日期差、天數與日期加減</title>
     <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
     <link rel="stylesheet" href="./assets/app.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://date-calculator.stack-base.com/#app",
+        "name": "日期計算器",
+        "alternateName": "Date Calculator",
+        "url": "https://date-calculator.stack-base.com/",
+        "description": "計算兩個日期的相隔天數，或從指定日期加減天、週、月、年的免費線上工具。",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": [
+          "zh-TW",
+          "en",
+          "id",
+          "vi",
+          "th",
+          "ja",
+          "ko",
+          "zh-CN"
+        ],
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TWD"
+        },
+        "featureList": [
+          "日期差計算",
+          "日期加減",
+          "首尾日計數",
+          "月底日期調整",
+          "結果圖片下載"
+        ]
+      }
+    </script>
     <script type="module" src="./assets/app.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>日期計算器：日期差、天數與日期加減</h1>
+        <p>免費計算兩個日期相差幾天，或從指定日期往前、往後推算天、週、月與年。支援首尾日計數和月底規則，日期只在您的裝置上處理。</p>
+      </main>
+    </div>
+    <section lang="zh-TW" className="geo-content" aria-labelledby="date-guide-heading">
+      <h2 id="date-guide-heading">日期計算方式與常見問題</h2>
+      <p>這個免費日期計算器可用來計算兩個日期相差幾天，也能從指定日期往前或往後加減天、週、月或年。運算在瀏覽器中完成，不需登入，輸入的日期不會上傳。</p>
+      <div className="geo-grid">
+        <article><h3>日期差怎麼計算？</h3><p>一般的日期差採用「不計起始日、計入結束日」。例如 12 月 1 日到 12 月 2 日相差 1 天。若勾選「計入首尾兩日」，同一組日期會計為 2 天；相同日期則計為 1 天。</p></article>
+        <article><h3>日期加減怎麼計算？</h3><p>基準日算第 0 天，因此 12 月 1 日往後 30 天是 12 月 31 日。按週計算等於每週 7 天；按月或年計算則依日曆推進。</p></article>
+        <article><h3>遇到月底怎麼辦？</h3><p>當目標月份沒有對應日期，例如 1 月 31 日加一個月，可調整為 2 月最後一天，或選擇「無對應日期時不計算」。閏年也會依實際日曆處理。</p></article>
+      </div>
+      <div className="geo-faq"><h3>常見問題</h3>
+        <details><summary>這個工具支援哪些日期？</summary><p>支援西元 0001 至 9999 年，並使用 ISO 8601 公曆日期進行計算。</p></details>
+        <details><summary>結果可以用於法定期限或金融結算嗎？</summary><p>工具提供一般日曆運算；法定期限、醫療或金融結算可能另有工作日、假日與截止時間規則，請以適用規定為準。</p></details>
+        <details><summary>我的日期資料會被保存嗎？</summary><p>不會。日期僅在您的裝置中即時計算，不會傳送至伺服器。</p></details>
+      </div>
+    </section>
   </body>
 </html>

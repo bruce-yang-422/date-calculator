@@ -1,14 +1,15 @@
 # 日期計算器｜Date Calculator
 
-> 版本：1.0｜設計基準：2025 年代 Web 產品思維｜文件日期：2026-12-01｜語系：繁體中文（臺灣）
-> 文件性質：可供產品、設計、前端與測試人員共同執行的開發規格；非已完成的應用程式。
+> 版本：1.1｜更新日期：2026-12-01｜語系：繁體中文（臺灣）
+
+現行版本提供日期差、日期推算、八種介面語言、文字複製與 PNG／JPG 圖卡。工作日、官方假日套用、ICS、歷史紀錄、分享連結與 P2 功能列為後續規劃。
 
 ## 1. 核心功能與產品定位
 
 | 核心功能 | 輸入 | 輸出 | 介面設計 |
 |---|---|---|---|
 | 計算日期差 | 起始與結束年月日，皆可設為今天 | 日期相差結果 | 即時運算並顯示方向及計日規則 |
-| 推算日期 | 基準年月日、往前／往後、數量、單位 | 推算日期 | 自然語句式輸入、快捷值與即時結果 |
+| 推算日期 | 基準年月日、往前／往後、數量、單位 | 推算日期 | 結構化欄位、快捷值與即時結果 |
 
 ### 1.1 設計原則
 
@@ -54,10 +55,10 @@ P0 = MVP 必備；P1 = 實用增強；P2 = 有需求再開發。法定期限、�
 │   ├── 即時結果區
 │   │   ├── 主結果與方向
 │   │   ├── 計算依據
-│   │   └── 複製／反向計算／分享（P1）／行事曆（P1）
+│   │   └── 複製／PNG／JPG／繼續計算／分享（P1）／行事曆（P1）
 │   └── 情境範本（P1）
 ├── 本機歷史（P1）
-├── 設定（語系、今天的時區、工作日曆）
+├── 頁首語言切換（今天採瀏覽器時區）
 └── 計算規則與資料來源
 ```
 
@@ -117,7 +118,13 @@ P0 = MVP 必備；P1 = 實用增強；P2 = 有需求再開發。法定期限、�
 
 視覺建議：背景 #F8FAFC、文字 #0F172A、主色 #047857；正文 16px，主要結果 40–48px，觸控區至少 44×44 CSS px；實際對比需驗證。日期採等寬數字，深色模式使用語意色彩 token。不得只靠顏色傳達過去／未來。
 
-### 4.4 使用流程
+### 4.4 手機與語言
+
+- 手機版縮減頁首、表單和結果區的留白。日期欄與「今天」並排，日期差的交換按鈕與計日選項共列。結果區的四個動作採緊湊尺寸，空間不足時換行，狀態提示顯示在按鈕下方。
+- 頁首以地球圖示開啟自訂語言選單，受可用視窗寬度限制。支援繁體中文、English、Bahasa Indonesia、Tiếng Việt、ภาษาไทย、日本語、한국어及简体中文。優先採已儲存的選擇，其次採瀏覽器偏好，最後使用繁體中文。
+- 介面、錯誤提示、日期與期間格式、複製文字及圖卡隨語言切換。日期以公曆顯示，原生日期欄的日曆介面由瀏覽器控制。
+
+### 4.5 使用流程
 
 ```mermaid
 flowchart TD
@@ -234,9 +241,9 @@ flowchart TD
 | 儲存 | localStorage（選項）、IndexedDB（P1 歷史） | 本機優先，失敗不阻斷核心 |
 | 離線 | Service Worker + Web App Manifest（P1） | 初次成功載入後離線使用 |
 | 測試 | Vitest、fast-check、Playwright、axe-core | 單元、性質、端到端、無障礙 |
-| 部署 | 靜態 HTTPS hosting + CI | 無須伺服器或資料庫即可完成 MVP |
+| 部署 | GitHub Pages，從分支根目錄直接發布 | 無須伺服器或資料庫即可完成 MVP |
 
-建置時透過 lockfile 鎖定經 CI 驗證的套件版本。
+依賴版本由 lockfile 鎖定。本機執行 `npm ci`、`npm test`、`npm run build`，將更新的 `assets/app.js` 與 `assets/app.css` 一併提交。GitHub Pages 的發布來源為 `main` 的 `/ (root)`，由根目錄的 `index.html` 載入相對路徑資源。
 
 ```mermaid
 flowchart LR
@@ -257,41 +264,23 @@ flowchart LR
 ### 7.1 專案目錄
 
 ```text
- date-calculator/
- ├── public/
- │   ├── calendars/TW/                  # P1 版本化日曆
- │   └── manifest.webmanifest
- ├── src/
- │   ├── app/App.tsx
- │   ├── features/
- │   │   ├── date-diff/DateDiffPanel.tsx
- │   │   ├── date-offset/DateOffsetPanel.tsx
- │   │   ├── business-days/BusinessDaysPanel.tsx
- │   │   └── history/HistoryPanel.tsx
- │   ├── domain/
- │   │   ├── types.ts
- │   │   ├── date-engine.ts
- │   │   ├── business-engine.ts
- │   │   └── calendar.ts
- │   ├── components/
- │   │   ├── DateField.tsx
- │   │   ├── ModeTabs.tsx
- │   │   ├── ResultPanel.tsx
- │   │   └── RuleDisclosure.tsx
- │   ├── adapters/
- │   │   ├── clock.ts
- │   │   ├── calendar-repository.ts
- │   │   ├── storage.ts
- │   │   └── ics.ts
- │   ├── utils/format.ts
- │   ├── i18n/zh-TW.json
- │   └── styles/tokens.css
- ├── tests/unit/
- ├── tests/property/
- ├── tests/e2e/
- ├── scripts/import-calendars.ts
- ├── package.json
- └── README.md
+date-calculator/
+├── index.html
+├── .nojekyll
+├── assets/        # 正式 JS、CSS 與 SVG 標誌母檔
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── domain/
+│   ├── features/  # 日期差、日期推算
+│   ├── i18n/
+│   ├── styles/
+│   └── utils/
+├── tests/unit/
+├── data/raw/tw/   # 原始日曆資料，供後續功能使用
+├── docs/
+├── package.json
+└── README.md
 ```
 
 依賴方向：UI → domain；adapters 實作 domain 所需介面；domain 不得依賴 DOM、React、localStorage 或網路。
@@ -385,6 +374,13 @@ type CalculationError = { code: 'DATE_FORMAT' | 'DATE_INVALID' | 'DATE_RANGE' |
 
 ## 9. 工作日曆、匯出與現代擴充
 
+### 9.0 結果圖卡（已實作）
+
+- 兩種計算模式都能下載 **1080 × 1080 px（1:1）** 的 PNG 或 JPG。圖卡在瀏覽器本機產生，採暖白底、深綠結果區及獨立的計算依據區。
+- 日期差以天數為主標、週數為副標，並列起訖日期、方向與計日方式。日期推算以日期為主標、星期為副標，並列基準日、推算條件及適用的月底調整提示。
+- 傳入圖卡的資料由主標、副標與明細行組成。複製時才用實際換行字元串接，避免圖卡將換行標記當成可見文字，或把完整結果縮成同一行。
+- 檔名採 `date-calculator_<計算類型>_<短識別碼>.<副檔名>`。類型為 `diff` 或 `offset`，每次下載產生獨立的 12 位十六進位識別碼。
+
 ### 9.1 工作日曆資料（P1）
 
 ```json
@@ -464,7 +460,15 @@ $$\operatorname{addDays}(\operatorname{addDays}(A,k),-k)=A$$
 
 不將天數可逆性套用到月份及年份。使用固定 clock 測試今天與跨午夜；跨瀏覽器、不同時區、不同螢幕尺寸均驗證。核心分支須覆蓋所有規則與錯誤，不以整體覆蓋率取代案例驗證。
 
-### 11.3 UX 驗收清單
+### 11.3 圖卡與語言驗收
+
+- [ ] 以繁體中文、英文及日文分別下載日期差與日期推算的 PNG／JPG，確認尺寸為 1080 × 1080 px，主標、副標與明細分區顯示。
+- [ ] 圖卡與剪貼簿文字都不得出現可見的換行跳脫符號。英文與日文日期差應各自顯示主天數、週數及計算依據。
+- [ ] 同一結果連續下載兩次，確認檔名包含品牌、類型及不同識別碼，且副檔名對應實際格式。
+- [ ] 以鍵盤開啟語言選單、選擇語言並使用 Escape 關閉。重新載入後應保留所選語言。
+- [ ] 以 320 px 寬度檢查表單、語言選單與結果按鈕，確認無水平溢出，並實測手機下載。
+
+### 11.4 UX 驗收清單
 
 - [ ] 初次開啟即有可理解的有效結果，無教學遮罩。
 - [ ] 使用者無需知道日期格式標準即可完成一般日期差與推算。
@@ -485,19 +489,7 @@ $$\operatorname{addDays}(\operatorname{addDays}(A,k),-k)=A$$
 | 4 | 日曆資料、工作日、ICS、本機歷史 | P1 對應測試及資料來源驗證通過 |
 | 5 | 離線、分享、批次、語句解析 | 按實際使用需求逐一交付，不阻礙 MVP |
 
-初始化建議命令（需 Node.js 符合所選 Vite 版本要求）：
-
-```bash
-npm create vite@latest date-calculator -- --template react-ts
-cd date-calculator
-npm install
-npm install @js-temporal/polyfill
-npm install -D vitest fast-check @playwright/test @axe-core/playwright
-npx playwright install
-npm run dev
-```
-
-在 package.json 加入 `test`（vitest run）與 `test:e2e`（playwright test），建立測試檔後於 CI 依序執行 `npm ci`、型別檢查、單元測試、建置及 E2E。提交 lockfile。此處未執行 npm 安裝或完整 TypeScript 編譯，開發者需在實際專案驗證依賴與 API。
+現行專案已提供 `npm test` 與 `npm run build`。端對端、性質測試、跨瀏覽器與無障礙稽核列為後續驗收，部署流程見 [README](../README.md)。
 
 ## 13. 外部規格與參考來源
 

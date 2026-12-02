@@ -7,6 +7,7 @@ import '../styles/brand.css';
 import '../styles/mobile.css';
 import '../styles/result-actions.css';
 import '../styles/language.css';
+import '../styles/geo.css';
 
 type Mode = 'diff' | 'offset';
 
@@ -19,7 +20,9 @@ export default function App() {
   }
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = translate(locale, 'title');
+    document.title = locale === 'zh-TW'
+      ? '日期計算器｜日期差、天數與日期加減'
+      : translate(locale, 'title');
   }, [locale]);
   const [mode, setMode] = useState<Mode>('diff');
   const [seed, setSeed] = useState<string>();

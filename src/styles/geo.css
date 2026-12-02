@@ -1,0 +1,5 @@
+.geo-content{margin-top:48px;padding:34px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;line-height:1.75}.geo-content>h2{margin:0 0 8px;font-size:26px}.geo-content>p{color:#475569}.geo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}.geo-grid article{border-top:3px solid #a7f3d0;padding-top:14px}.geo-grid h3,.geo-faq h3{margin:0 0 8px}.geo-grid p{margin:0;color:#475569;font-size:14px}.geo-faq{margin-top:30px}.geo-faq details{margin-top:0;padding:14px 0}.geo-faq details p{margin:8px 0 0;color:#475569}.geo-updated{font-size:12px;margin:24px 0 0!important;color:#64748b!important}@media(max-width:760px){.geo-content{margin-top:28px;padding:24px 20px}.geo-grid{grid-template-columns:1fr;gap:20px}}
+.geo-content[lang="zh-TW"] {
+  width: min(1072px, calc(100% - 28px));
+  margin: 24px auto 36px;
+}

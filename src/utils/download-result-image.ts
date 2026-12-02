@@ -1,5 +1,7 @@
+export type ResultLines = readonly [headline: string, caption: string, ...details: string[]];
+
 export async function downloadResultImage(
-  text: string,
+  [display, caption, ...details]: ResultLines,
   format: 'png' | 'jpg',
   labels: { title: string; mode: string; basis: string },
   mode: 'diff' | 'offset',
@@ -15,7 +17,6 @@ export async function downloadResultImage(
   const lineHeight = 54;
   const family = '"Noto Sans TC", system-ui, sans-serif';
   const font = `34px ${family}`;
-  const [display, caption, ...details] = text.split('\n');
   context.font = font;
   const lines = details.flatMap((paragraph) => {
     const wrapped: string[] = [];
