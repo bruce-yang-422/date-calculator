@@ -52,7 +52,6 @@ export default function App() {
         {mode === 'diff' ? <DateDiffPanel onContinue={continueWith} /> : <DateOffsetPanel key={seed} seed={seed} />}
         <p className="disclaimer">{t('disclaimer')}</p>
       </main>
-      <footer><span>{t('privacy')}</span><span>{t('range')}</span></footer>
     </LocaleContext.Provider>
   );
 }

@@ -14,7 +14,8 @@ export async function downloadResultImage(
   canvas.width = canvas.height = width;
   const padding = 88;
   const contentWidth = width - 2 * padding;
-  const lineHeight = 54;
+  const firstDetailBaseline = 811;
+  const lastDetailBaseline = 917;
   const family = '"Noto Sans TC", system-ui, sans-serif';
   const font = `34px ${family}`;
   context.font = font;
@@ -74,7 +75,28 @@ export async function downloadResultImage(
   drawRule(750);
   context.font = font;
   context.fillStyle = '#243a31';
-  lines.forEach((line, index) => context.fillText(line, padding, 811 + index * lineHeight));
+  const lineHeight = Math.min(54, (lastDetailBaseline - firstDetailBaseline) / Math.max(1, lines.length - 1));
+  context.font = `${Math.min(34, lineHeight * 0.75)}px ${family}`;
+  lines.forEach((line, index) => context.fillText(line, padding, firstDetailBaseline + index * lineHeight));
+
+  const website = 'date-calculator.stack-base.com';
+  const right = width - padding;
+  const logoSize = 30;
+  context.textAlign = 'right';
+  context.fillStyle = '#52685e';
+  context.font = `600 18px ${family}`;
+  const titleWidth = context.measureText(labels.title).width;
+  context.fillText(labels.title, right, 968);
+  context.font = `15px ${family}`;
+  const websiteWidth = context.measureText(website).width;
+  context.fillText(website, right, 988);
+  const logo = new Image();
+  logo.src = new URL('./assets/logo.svg', document.baseURI).href;
+  await logo.decode();
+  context.save();
+  context.globalAlpha = 0.72;
+  context.drawImage(logo, right - Math.max(titleWidth, websiteWidth) - 10 - logoSize, 958, logoSize, logoSize);
+  context.restore();
 
   const mimeType = format === 'png' ? 'image/png' : 'image/jpeg';
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mimeType, 0.92));

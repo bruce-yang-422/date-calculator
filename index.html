@@ -70,19 +70,34 @@
         <p>免費計算兩個日期相差幾天，或從指定日期往前、往後推算天、週、月與年。支援首尾日計數和月底規則，日期只在您的裝置上處理。</p>
       </main>
     </div>
-    <section lang="zh-TW" className="geo-content" aria-labelledby="date-guide-heading">
+    <section lang="zh-TW" class="geo-content" aria-labelledby="date-guide-heading">
       <h2 id="date-guide-heading">日期計算方式與常見問題</h2>
       <p>這個免費日期計算器可用來計算兩個日期相差幾天，也能從指定日期往前或往後加減天、週、月或年。運算在瀏覽器中完成，不需登入，輸入的日期不會上傳。</p>
-      <div className="geo-grid">
+      <div class="geo-grid">
         <article><h3>日期差怎麼計算？</h3><p>一般的日期差採用「不計起始日、計入結束日」。例如 12 月 1 日到 12 月 2 日相差 1 天。若勾選「計入首尾兩日」，同一組日期會計為 2 天；相同日期則計為 1 天。</p></article>
         <article><h3>日期加減怎麼計算？</h3><p>基準日算第 0 天，因此 12 月 1 日往後 30 天是 12 月 31 日。按週計算等於每週 7 天；按月或年計算則依日曆推進。</p></article>
         <article><h3>遇到月底怎麼辦？</h3><p>當目標月份沒有對應日期，例如 1 月 31 日加一個月，可調整為 2 月最後一天，或選擇「無對應日期時不計算」。閏年也會依實際日曆處理。</p></article>
       </div>
-      <div className="geo-faq"><h3>常見問題</h3>
+      <div class="geo-faq"><h3>常見問題</h3>
         <details><summary>這個工具支援哪些日期？</summary><p>支援西元 0001 至 9999 年，並使用 ISO 8601 公曆日期進行計算。</p></details>
-        <details><summary>結果可以用於法定期限或金融結算嗎？</summary><p>工具提供一般日曆運算；法定期限、醫療或金融結算可能另有工作日、假日與截止時間規則，請以適用規定為準。</p></details>
+        <details>
+          <summary>臺灣法定期限通常從收到文件的隔天算嗎？</summary>
+          <p>如果適用規定以收受或送達為起點，且始日不計入，隔天就是第 1 天。例如，依<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030020&amp;flno=14">《訴願法》第 14 條</a>，原則上應在行政處分達到或公告期滿的次日起 30 日內提起訴願。</p>
+          <p>若要試算這類按日計算的期限，請在「日期推算」輸入依法確認的收受日或送達日作為基準日，往後加規定的天數。工具會把基準日當作第 0 天，例如 12 月 2 日送達，12 月 3 日是第 1 天。</p>
+          <p>實際期限仍須確認個案適用的法規。起算點可能是公告期滿或知悉時，始日是否計入、末日遇假日是否順延、是否扣除在途期間，以及以機關收件或其他時間認定提出，都可能有特別規定。工具只做日曆試算。請核對通知書上的救濟教示與適用法條，有疑問時向承辦機關或法律專業人士確認。</p>
+          <p>相關規定可參考<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&amp;flno=48">《行政程序法》第 48 條</a>及<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030020">《訴願法》第 14、16、17 條</a>。醫療或金融結算也可能適用各自的計算規則。</p>
+        </details>
         <details><summary>我的日期資料會被保存嗎？</summary><p>不會。日期僅在您的裝置中即時計算，不會傳送至伺服器。</p></details>
       </div>
     </section>
+    <footer class="site-footer" aria-label="網站資訊">
+      <span>© 2026 Bruce Yang</span>
+      <span aria-hidden="true">·</span>
+      <span lang="zh-TW">最後更新 <time datetime="2026-12-02">2026-12-02</time></span>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/bruce-yang-422/date-calculator">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/bruce-yang-422/date-calculator/issues" lang="zh-TW">問題回報</a>
+    </footer>
   </body>
 </html>

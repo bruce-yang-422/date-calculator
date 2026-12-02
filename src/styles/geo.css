@@ -3,3 +3,23 @@
   width: min(1072px, calc(100% - 28px));
   margin: 24px auto 36px;
 }
+
+.site-footer {
+  display: block;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.site-footer a {
+  color: var(--green-dark);
+  text-underline-offset: 3px;
+}
+
+.site-footer span,
+.site-footer a {
+  display: inline-block;
+}
+
+.site-footer [aria-hidden="true"] {
+  margin-inline: 4px;
+}
